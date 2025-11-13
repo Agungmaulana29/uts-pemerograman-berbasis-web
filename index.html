@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agung Maulana — Biodata Keren</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #0b1020;
+      --bg-2: #0f1728;
+      --glass: rgba(255,255,255,0.04);
+      --neon-a: #6d28d9; /* purple */
+      --neon-b: #06b6d4; /* cyan */
+      --muted: #9aa5b1;
+      --white: #f8fafc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Poppins",system-ui,Segoe UI,Roboto,Arial;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(109,40,217,0.10), transparent),
+                  radial-gradient(800px 500px at 90% 90%, rgba(6,182,212,0.07), transparent),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      color:var(--white);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .card{
+      width:100%;
+      max-width:980px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:0;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* LEFT - PHOTO */
+    .left {
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+    }
+    .avatar {
+      width:260px;
+      height:260px;
+      border-radius:18px;
+      overflow:hidden;
+      border:6px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(109,40,217,0.12), inset 0 0 40px rgba(6,182,212,0.02);
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform .6s ease, filter .6s ease;
+    }
+    .avatar:hover img{
+      transform: scale(1.06);
+      filter:brightness(1.05);
+    }
+
+    .tag {
+      padding:8px 14px;
+      border-radius:999px;
+      background: linear-gradient(90deg,var(--neon-a),var(--neon-b));
+      color:white;
+      font-weight:700;
+      letter-spacing:0.6px;
+      box-shadow: 0 6px 18px rgba(109,40,217,0.18);
+    }
+
+    /* RIGHT - CONTENT */
+    .right {
+      padding:36px 34px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:14px;
+    }
+
+    h1{
+      margin:0;
+      font-size:34px;
+      line-height:1;
+      font-weight:800;
+      letter-spacing:-0.6px;
+      background: linear-gradient(90deg,var(--neon-b),var(--neon-a));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .subtitle{
+      color:var(--muted);
+      margin-top:6px;
+      font-weight:600;
+    }
+
+    /* data grid */
+    .data-grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .data-item{
+      background:var(--glass);
+      padding:12px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.02);
+      color:var(--muted);
+      font-size:14px;
+      transform: translateY(10px);
+      opacity:0;
+    }
+    .data-item.show{
+      transform: translateY(0);
+      opacity:1;
+      transition: all .6s cubic-bezier(.2,.9,.2,1);
+    }
+    .data-item strong{display:block;color:var(--white);font-weight:700;margin-bottom:6px}
+
+    .bio{
+      margin-top:18px;
+      color:var(--muted);
+      line-height:1.6;
+      opacity:0;
+      transform: translateY(10px);
+    }
+    .bio.show{
+      opacity:1;
+      transform: translateY(0);
+      transition: all .6s cubic-bezier(.2,.9,.2,1) .1s;
+    }
+
+    .motto{
+      margin-top:14px;
+      font-weight:800;
+      font-size:18px;
+      color:var(--neon-b);
+      opacity:0;
+      transform: translateY(10px);
+    }
+    .motto.show{
+      opacity:1;
+      transform: translateY(0);
+      transition: all .6s cubic-bezier(.2,.9,.2,1) .2s;
+      text-shadow: 0 6px 30px rgba(6,182,212,0.12);
+    }
+
+    .controls{
+      margin-top:20px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn {
+      padding:12px 18px;
+      border-radius:12px;
+      border:none;
+      font-weight:800;
+      cursor:pointer;
+      background: linear-gradient(90deg,var(--neon-a),var(--neon-b));
+      color:white;
+      box-shadow: 0 10px 30px rgba(109,40,217,0.16);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(109,40,217,0.22); }
+
+    .ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      font-weight:700;
+      padding:10px 14px;
+    }
+
+    /* small */
+    .small{
+      font-size:13px;color:var(--muted)
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .card{ grid-template-columns: 1fr; max-width:720px; padding:18px; }
+      .avatar{ width:220px;height:220px }
+      .right{ padding:20px }
+      h1{ font-size:28px }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" role="region" aria-label="Biodata Agung Maulana">
+    <!-- LEFT -->
+    <div class="left">
+      <div class="avatar" aria-hidden="true">
+        <!-- letakkan file 'agung.jpg' di folder yang sama -->
+        <img src="c:\Users\ASUS\Pictures\Gambar WhatsApp 2025-11-14 pukul 00.08.01_e414de63.jpg" alt="Foto Agung Maulana" id="photo">
+      </div>
+
+      <div class="tag">Mahasiswa • Ilmu Komputer</div>
+      <div class="small">Universitas Muhammadiyah Bangka Belitung</div>
+      <div style="height:8px"></div>
+      <button class="ghost small" id="downloadBtn" title="Print / Save as PDF">📄 Print / PDF</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div>
+        <h1 id="name">Agung Maulana</h1>
+        <div class="subtitle">Mahasiswa • Generasi Z • Pencinta Teknologi</div>
+      </div>
+
+      <div class="data-grid" id="dataGrid">
+        <div class="data-item" data-index="0"><strong>NIM</strong>230741107</div>
+        <div class="data-item" data-index="1"><strong>Jurusan</strong>Ilmu Komputer</div>
+        <div class="data-item" data-index="2"><strong>Hobi</strong>Main game</div>
+        <div class="data-item" data-index="3"><strong>Cita-cita</strong>ikut alur aja</div>
+      </div>
+
+      <div class="bio" id="bio">
+        Mahasiswa yang percaya kalau teknologi harus diberi jiwa. Aku suka merakit ide menjadi produk nyata — dari prototipe sederhana sampai presentasi yang berkesan. Hidupku adalah perjalanan untuk menciptaakan yg apa yg kita cinta.
+      </div>
+
+      <div class="motto" id="motto">“Gass aja”</div>
+
+      <div class="controls">
+        <button class="btn" id="nextBtn">✨ Reveal</button>
+        <button class="ghost" id="resetBtn">Reset</button>
+      </div>
+
+      <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+        Tip: tekan <strong>Reveal</strong> untuk memunculkan biodata satu per satu — cocok untuk tampil saat presentasi tugas akhir.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data sudah dimasukkan sesuai permintaan user
+    const dataItems = Array.from(document.querySelectorAll('.data-item'));
+    const bio = document.getElementById('bio');
+    const motto = document.getElementById('motto');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let step = 0;
+
+    function revealNext() {
+      if (step < dataItems.length) {
+        const el = dataItems[step];
+        // staggered reveal
+        setTimeout(() => el.classList.add('show'), step * 120);
+        step++;
+        if (step === dataItems.length) {
+          // show bio & motto after small delay
+          setTimeout(() => { bio.classList.add('show'); motto.classList.add('show'); }, 300);
+          nextBtn.textContent = "Done ✔";
+        } else {
+          nextBtn.textContent = "Reveal";
+        }
+      } else {
+        // already finished - small pulse
+        nextBtn.textContent = "All revealed ✔";
+      }
+    }
+
+    nextBtn.addEventListener('click', revealNext);
+
+    resetBtn.addEventListener('click', () => {
+      // hide all
+      dataItems.forEach(i => i.classList.remove('show'));
+      bio.classList.remove('show');
+      motto.classList.remove('show');
+      step = 0;
+      nextBtn.textContent = "✨ Reveal";
+    });
+
+    // Print / Save as PDF
+    downloadBtn.addEventListener('click', () => window.print());
+
+    // optional: keyboard shortcut (space) to reveal
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        revealNext();
+      }
+      if (e.key.toLowerCase() === 'r') {
+        resetBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
